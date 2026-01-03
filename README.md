@@ -178,13 +178,6 @@ Brands: Salesforce, HubSpot, Oracle
 
 ---
 
-## 🎥 Demo & Recording
-
-- Short demo video (2–3 minutes)
-- Full screen recording of build process
-
----
-
 ## 🙌 Final Note
 
 This project focuses on **product thinking, real-world constraints, and extensibility**, not just raw implementation.
