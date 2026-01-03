@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug Express Server",
+      "program": "${workspaceFolder}/ai-visibility-backend/src/index.js",
+      "restart": true,
+      "runtimeExecutable": "node",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}
