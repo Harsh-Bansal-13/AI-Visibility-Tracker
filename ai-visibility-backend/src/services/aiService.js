@@ -1,20 +1,3 @@
-// require("dotenv").config();
-// const { GoogleGenerativeAI } = require("@google/generative-ai");
-
-// const genAI = new GoogleGenerativeAI('AIzaSyCw_E-lI32PzW0GNZSLnrg2gbkWsEOQRTs');
-
-// const model = genAI.getGenerativeModel({
-//   model: "gemini-2.5-flash"
-// });
-
-// async function getAIResponse(prompt) {
-//   const result = await model.generateContent(prompt);
-//   return result.response.text();
-// }
-
-// module.exports = { getAIResponse };
-
-
 require("dotenv").config();
 const Groq = require("groq-sdk");
 
@@ -44,8 +27,25 @@ async function getAIResponse(prompt) {
     return chatCompletion.choices[0]?.message?.content || "";
   } catch (err) {
     console.error("Groq error:", err.message);
-    return "AI response unavailable.";
+   return res.status(502).json({ error: "AI provider error" });
   }
 }
 
 module.exports = { getAIResponse };
+
+
+// require("dotenv").config();
+// const { GoogleGenerativeAI } = require("@google/generative-ai");
+
+// const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+
+// const model = genAI.getGenerativeModel({
+//   model: "gemini-2.5-flash"
+// });
+
+// async function getAIResponse(prompt) {
+//   const result = await model.generateContent(prompt);
+//   return result.response.text();
+// }
+
+// module.exports = { getAIResponse };

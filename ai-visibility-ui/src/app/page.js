@@ -8,20 +8,21 @@ import Leaderboard from "../components/Leaderboard";
 import PromptBreakdown from "../components/PromptBreakdown";
 import SkeletonCards from "@/components/SkeletonCards";
 import { analyzeVisibility } from "../lib/api";
-import { mockData } from "@/lib/mockData";
 
 export default function Home() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const handleAnalyze = async (category, brands) => {
     setLoading(true);
+    setError(null);
+    setData(null);
     try {
-      setData(null);
       const result = await analyzeVisibility({ category, brands });
       setData(result);
     } catch (e) {
-      alert("Something went wrong");
+      setError("Failed to analyze. Please try again.");
     }
     setLoading(false);
   };
@@ -34,6 +35,9 @@ export default function Home() {
 
       {loading && <SkeletonCards />}
 
+      {error && (
+        <p className="text-red-600 mt-4">{error}</p>
+      )}
 
       {data && (
         <>

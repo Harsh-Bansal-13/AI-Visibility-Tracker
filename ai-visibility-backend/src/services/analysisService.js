@@ -3,6 +3,10 @@ const { normalize, countOccurrences, firstIndex } = require("../utils/textUtils"
 function analyzeResponses(aiResults, brands) {
     const totalPrompts = aiResults.length;
 
+    const brandMeta = brands.map(b => ({
+        original: b,
+        normalized: b.toLowerCase()
+    }));
     const brandStats = {};
     brands.forEach(b => {
         brandStats[b] = {
@@ -20,21 +24,19 @@ function analyzeResponses(aiResults, brands) {
         const counts = {};
         const positions = {};
 
-        brands.forEach(brand => {
-            const b = brand.toLowerCase();
-            const count = countOccurrences(text, b);
-
-            mentions[brand] = count > 0;
-            counts[brand] = count;
-            positions[brand] = firstIndex(text, b);
+        brandMeta.forEach(({ original, normalized }) => {
+            const count = countOccurrences(text, normalized);
+            const index = firstIndex(text, normalized);
+            console.log(text,count,normalized,index);
+            mentions[original] = count > 0;
+            counts[original] = count;
+            positions[original] = index;
 
             if (count > 0) {
-                brandStats[brand].mentions += count;
-                brandStats[brand].promptsAppearedIn += 1;
+                brandStats[original].mentions += count;
+                brandStats[original].promptsAppearedIn += 1;
             }
         });
-
-
         const firstBrand = Object.entries(positions)
             .filter(([_, idx]) => idx >= 0)
             .sort((a, b) => a[1] - b[1])[0];
@@ -43,7 +45,12 @@ function analyzeResponses(aiResults, brands) {
             brandStats[firstBrand[0]].firstMentions += 1;
         }
 
-        promptAnalysis.push({ prompt, mentions, counts, response });
+        promptAnalysis.push({
+            prompt,
+            mentions,
+            counts,
+            response
+        });
     });
 
     const totalMentions = Object.values(brandStats)
@@ -84,3 +91,4 @@ function analyzeResponses(aiResults, brands) {
 }
 
 module.exports = { analyzeResponses };
+
